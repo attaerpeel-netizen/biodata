@@ -79,3 +79,5 @@ Buka browser dan kunjungi alamat http://localhost:5173 untuk melihat tampilan we
 
 [<img width="1340" height="727" alt="image" src="https://github.com/user-attachments/assets/f15b9c8c-8fbc-49d9-bf14-169f04f765f3" />
 ]
+#### link demo
+<a href="https://biodata-atta.netlify.app/">https://biodata-atta.netlify.app/</a>
