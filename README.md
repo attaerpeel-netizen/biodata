@@ -42,19 +42,40 @@ Website memiliki beberapa bagian:
 
 Pada `App.tsx`, `interface DataBiodata` menentukan bentuk data biodata. Data biodata dan proyek disimpan dalam variabel agar mudah diperbarui. Fungsi `App` menampilkan isi halaman. Fungsi `map` digunakan untuk menampilkan setiap proyek dan fotonya dari daftar.
 
-## Cara Menjalankan Website
-Pastikan di komputer kamu sudah terinstal Node.js, lalu jalankan perintah berikut di terminal:
+1. **Clone Repository**  
+   Buka terminal atau Command Prompt, lalu salin proyek dari GitHub ke komputer:
+   ```bash
+   git clone [https://github.com/attaerpeel-netizen/biodata.git](https://github.com/attaerpeel-netizen/biodata.git)
+[<img width="677" height="357" alt="image" src="https://github.com/user-attachments/assets/4e2ad209-32a0-4793-95a0-3c04ac29cbf3" />
+]
 
-```bash
-# 1. Clone repository ini
-git clone [https://github.com/attaerpeel-netizen/biodata.git]
+Masuk ke Folder Proyek
 
-# 2. Masuk ke direktori project
-cd nama-repo
+Arahkan terminal ke direktori proyek yang baru diunduh:
 
-# 3. Install dependencies
+Bash
+cd biodata
+Install Dependensi
+
+Unduh dan pasang seluruh paket yang dibutuhkan:
+
+Bash
 npm install
+[<img width="681" height="222" alt="image" src="https://github.com/user-attachments/assets/7e001bb4-18c2-483a-b717-66b14c2e2e42" />
+]
 
-# 4. Jalankan server development
+Jalankan Server Pengembangan
+
+Jalankan perintah berikut untuk memulai aplikasi:
+
+Bash
 npm run dev
-.
+[<img width="581" height="211" alt="image" src="https://github.com/user-attachments/assets/953dfaea-7523-4d53-a4be-5040394b3d05" />
+]
+
+Buka di Browser
+
+Buka browser dan kunjungi alamat http://localhost:5173 untuk melihat tampilan website.
+
+[<img width="1340" height="727" alt="image" src="https://github.com/user-attachments/assets/f15b9c8c-8fbc-49d9-bf14-169f04f765f3" />
+]
