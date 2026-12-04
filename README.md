@@ -73,8 +73,10 @@ npm run dev
 
 Buka di Browser
 
-### link demo
-<a href="biodata-atta.netlify.app">biodata-atta.netlify.app</a>
+
 Buka browser dan kunjungi alamat http://localhost:5173 untuk melihat tampilan website.
 
-[Tempel Screenshot Tampilan Website Biodata di Browser di sini]
+[<img width="1366" height="692" alt="image" src="https://github.com/user-attachments/assets/3ab6a85d-9893-4993-b76c-37cc3938e4b8" />
+]
+### link demo
+<a href="biodata-atta.netlify.app">biodata-atta.netlify.app</a>
