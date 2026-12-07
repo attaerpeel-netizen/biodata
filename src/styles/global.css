@@ -63,6 +63,37 @@ border: 1px solid var(--border);
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
+
+.contact-section {
+  max-width: 1000px;
+  margin: 72px auto 24px;
+  padding: 32px 0;
+  border-top: 1px solid var(--border);
+}
+
+.contact-eyebrow {
+  margin: 0 0 16px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.contact-section h2 {
+  margin: 0 0 16px;
+  color: var(--text);
+}
+
+.contact-link {
+  color: var(--text);
+  text-decoration-color: var(--accent);
+  text-underline-offset: 5px;
+  transition: color 200ms ease;
+}
+
+.contact-link:hover {
+  color: var(--accent);
+}
 .card {
   width: 100%;
   max-width: 680px;
@@ -244,6 +275,11 @@ a {
 
   .concert-images {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-section {
+    margin: 40px auto 16px;
+    padding: 24px 0;
   }
 }
 .card,

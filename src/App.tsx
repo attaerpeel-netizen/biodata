@@ -3,6 +3,7 @@ import './styles/global.css'
 import Biodata from './componen/biodata'
 import Portofolio from './componen/portofolio'
 import Hobi from './componen/hobi'
+import Kontak from './componen/kontak'
 
 function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>(() =>
@@ -32,6 +33,7 @@ function App() {
       <Biodata />
       <Portofolio />
       <Hobi />
+      <Kontak />
     </main>
   )
 }
