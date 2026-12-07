@@ -1,27 +1,36 @@
-import { useState } from 'react'
-import './styles/global.css'
-import Biodata from './componen/biodata'
-import Portofolio from './componen/portofolio'
-import Hobi from './componen/hobi'
-import Kontak from './componen/kontak'
-import Skill from './componen/skill'
-import AboutMe from './componen/aboutme'
-import { biodata } from './data/biodata'
+import { useState } from "react";
+import "./styles/global.css";
+import Biodata from "./components/Biodata";
+import AboutMe from "./components/AboutMe";
+import Skill from "./components/Skill";
+import Portofolio from "./components/Portofolio";
+import Hobi from "./components/Hobi";
+import Kontak from "./components/Kontak";
+import { biodata } from "./data/biodata";
 
 function App() {
-  const [theme, setTheme] = useState<'dark' | 'light'>(() =>
-    localStorage.getItem('portfolio-theme') === 'light' ? 'light' : 'dark',
-  )
-  const [menuOpen, setMenuOpen] = useState(false)
-
+  //ini menyimpan nilai awal tema dari local perangkat jika tidak ada maka defaultnya adalah dark
+  const [theme, setTheme] = useState(
+    localStorage.getItem("portfolio-theme") === "light" ? "light" : "dark",
+  );
+  //ini menyimpan nilai awal menuOpen adalah false
+  const [menuOpen, setMenuOpen] = useState(false);
+  //ini adalah fungsi untuk mengubah tema dari dark ke light dan sebaliknya
   function toggleTheme() {
-    const nextTheme = theme === 'dark' ? 'light' : 'dark'
-    setTheme(nextTheme)
-    localStorage.setItem('portfolio-theme', nextTheme)
+    const nextTheme = theme === "dark" ? "light" : "dark";
+    setTheme(nextTheme);
+    localStorage.setItem("portfolio-theme", nextTheme);
   }
+  const navLinks = [
+    { label: "Profil", href: "#profile" },
+    { label: "Tentang Saya", href: "#about" },
+    { label: "Keahlian", href: "#skill" },
+    { label: "Portofolio", href: "#projects" },
+    { label: "Hobi", href: "#hobi" },
+    { label: "Kontak", href: "#kontak" },
+  ];
 
-  const themeButtonLabel = theme === 'dark' ? 'Mode terang' : 'Mode gelap'
-
+  const halaman = [Biodata, AboutMe, Skill, Portofolio, Hobi, Kontak];
   return (
     <div className="page" data-theme={theme}>
       <header className="site-header">
@@ -32,46 +41,39 @@ function App() {
         <button
           className="menu-toggle"
           type="button"
-          aria-expanded={menuOpen}
-          aria-controls="site-navigation"
           onClick={() => setMenuOpen(!menuOpen)}
         >
-          {menuOpen ? 'Tutup' : 'Menu'}
+          {menuOpen ? "Tutup" : "Menu"}
         </button>
 
         <nav
-          className={menuOpen ? 'site-nav is-open' : 'site-nav'}
+          className={menuOpen ? "site-nav is-open" : "site-nav"}
           id="site-navigation"
           aria-label="Navigasi utama"
         >
-          <a href="#profile" onClick={() => setMenuOpen(false)}>Profile</a>
-          <a href="#about" onClick={() => setMenuOpen(false)}>Tentang Saya</a>
-          <a href="#skill" onClick={() => setMenuOpen(false)}>Skill</a>
-          <a href="#projects" onClick={() => setMenuOpen(false)}>Project</a>
-          <a href="#kontak" onClick={() => setMenuOpen(false)}>Kontak</a>
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={() => setMenuOpen(false)}
+            >
+              {link.label}
+            </a>
+          ))}
         </nav>
 
-        <button
-          className="theme-switch"
-          type="button"
-          onClick={toggleTheme}
-          aria-pressed={theme === 'dark'}
-          aria-label={themeButtonLabel}
-        >
-          {themeButtonLabel}
+        <button className="theme-switch" type="button" onClick={toggleTheme}>
+          {theme === "dark" ? "Mode terang" : "Mode gelap"}
         </button>
       </header>
 
       <main>
-        <Biodata />
-        <AboutMe />
-        <Skill />
-        <Portofolio />
-        <Hobi />
-        <Kontak />
+        {halaman.map((Komponen, index) => (
+          <Komponen key={index} />
+        ))}
       </main>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;

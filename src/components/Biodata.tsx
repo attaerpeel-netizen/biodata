@@ -1,4 +1,4 @@
-import { biodata } from '../data/biodata'
+import { biodata } from "../data/biodata";
 
 function Biodata() {
   return (
@@ -9,15 +9,16 @@ function Biodata() {
         </div>
 
         <div className="hero-content">
-          <p className="hero-kicker">PORTOFOLIO PRIBADI / BLITAR</p>
+          <p className="hero-kicker">{biodata.labelProfil}</p>
           <h1 className="dot-name" aria-label={biodata.nama}>
-            <span>ATTA</span>
-            <span>ALFARIZI</span>
+            <span>{biodata.namaDepan}</span>
+            <span>{biodata.namaBelakang}</span>
           </h1>
 
           <div className="hero-bottom">
             <h2>
-              PELAJAR RPL YANG <span>TERTARIK</span> PADA PEMROGRAMAN
+              {biodata.peranUtama} <span>{biodata.peranSorot}</span>{" "}
+              {biodata.peranAkhir}
             </h2>
             <p>{biodata.deskripsi}</p>
             <p className="hero-location">{biodata.alamat}</p>
@@ -37,7 +38,9 @@ function Biodata() {
           </div>
           <div>
             <dt>Tempat, tanggal lahir</dt>
-            <dd>{biodata.tempatLahir}, {biodata.tanggalLahir}</dd>
+            <dd>
+              {biodata.tempatLahir}, {biodata.tanggalLahir}
+            </dd>
           </div>
           <div>
             <dt>Motto</dt>
@@ -46,7 +49,7 @@ function Biodata() {
         </dl>
       </section>
     </>
-  )
+  );
 }
 
-export default Biodata
+export default Biodata;

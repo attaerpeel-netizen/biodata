@@ -1,4 +1,4 @@
-import { daftarHobi } from '../data/hobi'
+import { daftarHobi } from "../data/hobi";
 
 function Hobi() {
   return (
@@ -26,7 +26,7 @@ function Hobi() {
         ))}
       </div>
     </section>
-  )
+  );
 }
 
-export default Hobi
+export default Hobi;
