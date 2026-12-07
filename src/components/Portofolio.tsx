@@ -1,4 +1,7 @@
 import { proyek } from "../data/proyek";
+import { faLaravel } from "@fortawesome/free-brands-svg-icons";
+import { faDatabase } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 function Portofolio() {
   return (
@@ -39,7 +42,18 @@ function Portofolio() {
               ))}
             </div>
             <p className="project-tech-stack">
-              Tech stack: {item.techStack.join(", ")}
+              <span>Tech stack:</span>
+              {item.techStack.map((tech) => (
+                <span className="project-tech-item" key={tech}>
+                  {tech === "Laravel" && (
+                    <FontAwesomeIcon icon={faLaravel} aria-hidden="true" />
+                  )}
+                  {tech === "MySQL" && (
+                    <FontAwesomeIcon icon={faDatabase} aria-hidden="true" />
+                  )}
+                  {tech}
+                </span>
+              ))}
             </p>
           </details>
         ))}
