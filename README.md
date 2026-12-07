@@ -3,6 +3,14 @@
 ## Tentang Website
 Website ini dibuat untuk menampilkan biodata, hobi, dan beberapa proyek yang pernah saya buat. Website dibuat menggunakan React dan TypeScript.
 
+## preferensi website ini 
+link:https://www.leandropuca.it/
+tolls:gemini ai,colourpicker
+teknik pekerjaan:
+meminta code css dari gemini beserta penjelasan nya 
+
+tsx & ts murni 
+
 ## Tujuan
 Tujuan pembuatan website ini adalah untuk belajar membuat halaman web menggunakan React dan TypeScript, serta memperkenalkan diri dan menampilkan hasil proyek.
 
@@ -29,6 +37,12 @@ Website memiliki beberapa bagian:
 
 3. **Hobi**  
    Menampilkan foto kegiatan menonton konser dan bermain game.
+
+4. **SKILL**
+    menampilkan keahlian saya di dunia code 
+
+5. **kontak**
+   menampilkan bagaimana anda bisa menghubungi saya
 
 ## Bagian Kode Utama
 - `src/App.tsx` berisi data biodata, daftar proyek, serta tampilan halaman.
