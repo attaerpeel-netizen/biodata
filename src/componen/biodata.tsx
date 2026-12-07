@@ -2,38 +2,50 @@ import { biodata } from '../data/biodata'
 
 function Biodata() {
   return (
-    <div className="card">
-      <img
-        className="profile-photo"
-        src={biodata.fotoProfil}
-        alt={`Foto ${biodata.nama}`}
-      />
+    <>
+      <section className="profile-hero" id="profile">
+        <div className="hero-image">
+          <img src={biodata.fotoProfil} alt={`Foto ${biodata.nama}`} />
+        </div>
 
-      <h1>{biodata.nama}</h1>
-      <p className="description">{biodata.deskripsi}</p>
+        <div className="hero-content">
+          <p className="hero-kicker">PORTOFOLIO PRIBADI / BLITAR</p>
+          <h1 className="dot-name" aria-label={biodata.nama}>
+            <span>ATTA</span>
+            <span>ALFARIZI</span>
+          </h1>
 
-      <section className="biodata">
-        <h2>Biodata</h2>
+          <div className="hero-bottom">
+            <h2>
+              PELAJAR RPL YANG <span>TERTARIK</span> PADA PEMROGRAMAN
+            </h2>
+            <p>{biodata.deskripsi}</p>
+            <p className="hero-location">{biodata.alamat}</p>
+          </div>
+        </div>
+
+        <a className="scroll-cue" href="#about">
+          Scroll <span aria-hidden="true">↓</span>
+        </a>
+      </section>
+
+      <section className="profile-facts" aria-label="Informasi profil">
         <dl>
-          <dt>Sekolah</dt>
-          <dd>{biodata.sekolah}</dd>
-
-          <dt>Tempat, tanggal lahir</dt>
-          <dd>{biodata.tempatLahir}, {biodata.tanggalLahir}</dd>
-
-          <dt>Alamat</dt>
-          <dd>{biodata.alamat}</dd>
-
-          <dt>Motto</dt>
-          <dd>{biodata.motto}</dd>
-
-          <dt>Email</dt>
-          <dd>
-            <a href={`mailto:${biodata.email}`}>{biodata.email}</a>
-          </dd>
+          <div>
+            <dt>Sekolah</dt>
+            <dd>{biodata.sekolah}</dd>
+          </div>
+          <div>
+            <dt>Tempat, tanggal lahir</dt>
+            <dd>{biodata.tempatLahir}, {biodata.tanggalLahir}</dd>
+          </div>
+          <div>
+            <dt>Motto</dt>
+            <dd>{biodata.motto}</dd>
+          </div>
         </dl>
       </section>
-    </div>
+    </>
   )
 }
 

@@ -7,8 +7,8 @@ function Skill() {
 			id="skill"
 			aria-labelledby="skill-title"
 		>
-			<p className="skill-eyebrow">Kemampuan</p>
-			<h2 id="skill-title">Skill</h2>
+			<p className="section-index">02 / KEMAMPUAN</p>
+			<h2 className="editorial-title" id="skill-title">Skill</h2>
 
 			<ul className="skill-list">
 				{daftarSkill.map((skill, index) => (
