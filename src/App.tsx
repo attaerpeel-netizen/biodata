@@ -9,12 +9,13 @@ function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>(() =>
     localStorage.getItem('portfolio-theme') === 'light' ? 'light' : 'dark',
   )
-
   function toggleTheme() {
     const nextTheme = theme === 'dark' ? 'light' : 'dark'
     setTheme(nextTheme)
     localStorage.setItem('portfolio-theme', nextTheme)
   }
+
+  const themeButtonLabel = theme === 'dark' ? 'Mode terang' : 'Mode gelap'
 
   return (
     <main className="page" data-theme={theme}>
@@ -24,9 +25,9 @@ function App() {
           type="button"
           onClick={toggleTheme}
           aria-pressed={theme === 'dark'}
-          aria-label={`Ganti ke mode ${theme === 'dark' ? 'terang' : 'gelap'}`}
+          aria-label={themeButtonLabel}
         >
-          {theme === 'dark' ? 'Mode terang' : 'Mode gelap'}
+          {themeButtonLabel}
         </button>
       </div>
 
