@@ -4,6 +4,7 @@ import Biodata from './componen/biodata'
 import Portofolio from './componen/portofolio'
 import Hobi from './componen/hobi'
 import Kontak from './componen/kontak'
+import Skill from './componen/skill'
 
 function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>(() =>
@@ -31,6 +32,7 @@ function App() {
       </div>
 
       <Biodata />
+      <Skill />
       <Portofolio />
       <Hobi />
       <Kontak />
