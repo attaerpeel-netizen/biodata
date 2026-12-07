@@ -84,6 +84,26 @@ border: 1px solid var(--border);
   color: var(--text);
 }
 
+.contact-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  align-items: baseline;
+}
+
+.contact-list li > span {
+  min-width: 90px;
+  color: var(--text-muted);
+}
+
 .contact-link {
   color: var(--text);
   text-decoration-color: var(--accent);
@@ -93,6 +113,11 @@ border: 1px solid var(--border);
 
 .contact-link:hover {
   color: var(--accent);
+}
+
+.contact-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 .card {
   width: 100%;
