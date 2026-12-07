@@ -119,6 +119,49 @@ border: 1px solid var(--border);
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
+
+.skill-section {
+  max-width: 1000px;
+  margin: 72px auto;
+  padding: 32px 0;
+  border-top: 1px solid var(--border);
+}
+
+.skill-eyebrow {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.skill-section h2 {
+  margin: 0 0 24px;
+}
+
+.skill-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-list li {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.skill-number {
+  color: var(--accent);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
 .card {
   width: 100%;
   max-width: 680px;
@@ -305,6 +348,16 @@ a {
   .contact-section {
     margin: 40px auto 16px;
     padding: 24px 0;
+  }
+
+  .skill-section {
+    margin: 40px auto;
+    padding: 24px 0;
+  }
+
+  .skill-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 16px;
   }
 }
 .card,
