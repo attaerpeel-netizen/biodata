@@ -18,6 +18,43 @@ body {
   padding: 24px;
 }
 
+.page[data-theme='light'] {
+  color-scheme: light;
+  --page-bg: #f3d2ef;
+  --surface: #ffffff;
+  --surface-muted: #e9e9e6;
+  --text: #171717;
+  --text-muted: #606060;
+  --border: #d5d5d0;
+  --accent: #8db800;
+}
+
+.theme-controls {
+  display: flex;
+  justify-content: flex-end;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.theme-switch {
+  padding: 9px 13px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: color 250ms ease, background 250ms ease, border-color 250ms ease;
+}
+
+.theme-switch:hover {
+  border-color: var(--accent);
+}
+
+.theme-switch:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 .card {
   width: 100%;
   max-width: 680px;
@@ -44,7 +81,7 @@ h1 {
 .role {
   margin: 0;
   color: #536057;
-  font-weight: bold;  
+  font-weight: bold;
 }
 
 .description {
@@ -167,6 +204,75 @@ a {
   width: 100%;
 }
 
+/* Theme styling */
+
+.card,
+.hobby-card,
+.project-card {
+  color: var(--text);
+  background: var(--surface);
+}
+
+.hobby-item {
+  color: var(--text);
+  background: var(--surface-muted);
+}
+
+.profile-photo {
+  border-color: var(--border);
+}
+
+.role,
+.description,
+dt,
+a,
+.projects > p,
+.project-card > p {
+  color: var(--text-muted);
+}
+
+/* About Me */
+
+.about-section {
+  max-width: 1000px;
+  margin: 72px auto;
+  padding: 32px 0;
+  border-top: 1px solid var(--border);
+}
+
+.about-eyebrow {
+  margin: 0 0 16px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.about-content {
+  max-width: 680px;
+}
+
+.about-content h2 {
+  margin: 0 0 16px;
+  color: var(--text);
+}
+
+.about-content > p {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.about-content blockquote {
+  margin: 24px 0 0;
+  padding-left: 16px;
+  border-left: 3px solid var(--accent);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+/* Responsive */
+
 @media (max-width: 600px) {
   .page {
     padding: 12px;
@@ -195,5 +301,10 @@ a {
 
   .concert-images {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-section {
+    margin: 40px auto;
+    padding: 24px 0;
   }
 }
