@@ -400,10 +400,20 @@ html {
 }
 
 .project-tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
   margin: 0;
   padding: 0 0 28px 72px;
   color: var(--text-muted);
   font-size: 12px;
+}
+
+.project-tech-item {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
 }
 
 .hobby-section > .editorial-title {

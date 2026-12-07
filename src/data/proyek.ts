@@ -43,7 +43,7 @@ export const proyek: Proyek[] = [
     nama: "Website Top-up Game",
     deskripsi: "Website untuk melakukan top-up game.",
     gambar: [fotoTopup],
-    techStack: ["Laravel ,mysql"],
+     techStack: ["Laravel", "MySQL"],
   },
   {
     nama: "Game Construct 3",
