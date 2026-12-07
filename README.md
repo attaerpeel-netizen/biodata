@@ -5,7 +5,7 @@ Website ini dibuat untuk menampilkan biodata, hobi, dan beberapa proyek yang per
 
 ## preferensi website ini 
 link:https://www.leandropuca.it/
-tolls:gemini ai,colourpicker
+tolls:gemini ai,colourpicker,pretiier untuk clean
 teknik pekerjaan:
 meminta code css dari gemini beserta penjelasan nya 
 
