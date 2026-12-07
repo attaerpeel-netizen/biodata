@@ -1,5 +1,7 @@
 import fotoProfil from "../assets/images/IMG-20261019-WA0055.webp";
-console.log('untuk yang ini saya ini tadi nama saya pecah jadi 2 karena saya ingin tetap tampilanya atas bawah jadinya pakai ketik manual ini sudah saya kasih nama depan dan nama belakangnya jadi bisa diatur sendiri tampilanya habis itu pesanya juga saya kasih kalo ga ditulis manual');
+console.log(
+  "untuk yang ini saya ini tadi nama saya pecah jadi 2 karena saya ingin tetap tampilanya atas bawah jadinya pakai ketik manual ini sudah saya kasih nama depan dan nama belakangnya jadi bisa diatur sendiri tampilanya habis itu pesanya juga saya kasih kalo ga ditulis manual",
+);
 
 export interface DataBiodata {
   fotoProfil: string;

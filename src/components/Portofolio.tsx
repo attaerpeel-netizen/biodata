@@ -38,6 +38,9 @@ function Portofolio() {
                 />
               ))}
             </div>
+            <p className="project-tech-stack">
+              Tech stack: {item.techStack.join(", ")}
+            </p>
           </details>
         ))}
       </div>
