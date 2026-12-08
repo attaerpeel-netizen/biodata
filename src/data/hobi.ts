@@ -4,16 +4,19 @@ import fotoMainGame from "../assets/images/maingame.webp";
 
 interface Hobi {
   nama: string;
-  gambar: string[];
+  gambar: { src: string; width: number; height: number }[];
 }
 
 export const daftarHobi: Hobi[] = [
   {
     nama: "Nonton Konser",
-    gambar: [fotoKonser1, fotoKonser2],
+    gambar: [
+      { src: fotoKonser1, width: 700, height: 990 },
+      { src: fotoKonser2, width: 675, height: 1200 },
+    ],
   },
   {
     nama: "Bermain Game",
-    gambar: [fotoMainGame],
+    gambar: [{ src: fotoMainGame, width: 1100, height: 619 }],
   },
 ];

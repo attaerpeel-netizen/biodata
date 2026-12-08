@@ -11,7 +11,7 @@ import fotoGame from "../assets/images/gameconstruct.webp";
 export interface Proyek {
   nama: string;
   deskripsi: string;
-  gambar: string[];
+  gambar: { src: string; width: number; height: number }[];
   techStack: string[];
   linkDemo:string[];
   linkGithub:string[];
@@ -20,7 +20,10 @@ export const proyek: Proyek[] = [
   {
     nama: "Sistem Buku Tamu",
     deskripsi: "Website untuk mencatat kunjungan dan melihat data tamu.",
-    gambar: [fotoAdminBukuTamu, fotoFormBukuTamu],
+    gambar: [
+      { src: fotoAdminBukuTamu, width: 1000, height: 489 },
+      { src: fotoFormBukuTamu, width: 1000, height: 587 },
+    ],
     techStack: ["Laravel", "MySQL"],
     linkDemo : ["https://buku-tamu-perusahaan-ten.vercel.app/"],
     linkGithub:["https://github.com/attaerpeel-netizen/bukutamu.git"]
@@ -28,7 +31,7 @@ export const proyek: Proyek[] = [
   {
     nama: "Aplikasi Kasir Laundry",
     deskripsi: "Website untuk mengelola transaksi laundry.",
-    gambar: [fotoKasirLaundry],
+    gambar: [{ src: fotoKasirLaundry, width: 1000, height: 479 }],
     techStack: ["Laravel", "MySQL"],
     linkDemo : ["belum ada"],
     linkGithub :["https://github.com/attaerpeel-netizen/laundry.git"],
@@ -36,7 +39,10 @@ export const proyek: Proyek[] = [
   {
     nama: "Sistem Tiket Konser",
     deskripsi: "Website untuk mengelola penjualan dan stok tiket.",
-    gambar: [fotoDashboardTiket, fotoStokTiket],
+    gambar: [
+      { src: fotoDashboardTiket, width: 1000, height: 485 },
+      { src: fotoStokTiket, width: 1000, height: 487 },
+    ],
     techStack: ["Laravel", "MySQL"],
     linkDemo :["belum ada"],
     linkGithub : ["https://github.com/attaerpeel-netizen/tiket-konser.git"]
@@ -44,7 +50,10 @@ export const proyek: Proyek[] = [
   {
     nama: "Website Nav Kost",
     deskripsi: "Website informasi kamar dan fasilitas kost.",
-    gambar: [fotoBerandaKost, fotoGaleriKost],
+    gambar: [
+      { src: fotoBerandaKost, width: 1000, height: 484 },
+      { src: fotoGaleriKost, width: 1000, height: 488 },
+    ],
     techStack: ["Laravel"],
     linkDemo :["https://nav-kost.vercel.app/"],
     linkGithub :["https://github.com/attaerpeel-netizen/nav-kost.git"]
@@ -52,7 +61,7 @@ export const proyek: Proyek[] = [
   {
     nama: "Website Top-up Game",
     deskripsi: "Website untuk melakukan top-up game.",
-    gambar: [fotoTopup],
+    gambar: [{ src: fotoTopup, width: 713, height: 440 }],
      techStack: ["Laravel", "MySQL"],
      linkDemo: ["belum ada"],
      linkGithub:["https://github.com/attaerpeel-netizen/topupgame.git"]
@@ -60,7 +69,7 @@ export const proyek: Proyek[] = [
   {
     nama: "Game Construct 3",
     deskripsi: "Game yang dibuat menggunakan Construct 3.",
-    gambar: [fotoGame],
+    gambar: [{ src: fotoGame, width: 1000, height: 510 }],
     techStack: ["Construct 3"],
     linkDemo : ["ga ada"],
     linkGithub:["belumm ada"]

@@ -10,6 +10,8 @@ function Biodata() {
             alt={`Foto ${biodata.nama}`}
             loading="eager"
             fetchPriority="high"
+            width={850}
+            height={1133}
           />
         </div>
 

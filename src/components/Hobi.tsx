@@ -14,11 +14,13 @@ function Hobi() {
             <div className="hobby-gallery">
               {hobi.gambar.map((gambar, indeks) => (
                 <img
-                  src={gambar}
+                  src={gambar.src}
                   alt={`Foto ${hobi.nama} ${indeks + 1}`}
-                  key={gambar}
+                  key={gambar.src}
                   loading="lazy"
                   decoding="async"
+                  width={gambar.width}
+                  height={gambar.height}
                 />
               ))}
             </div>
