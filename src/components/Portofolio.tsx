@@ -1,9 +1,19 @@
+import { useMemo, useState } from "react";
 import { proyek } from "../data/proyek";
 import { faLaravel } from "@fortawesome/free-brands-svg-icons";
 import { faDatabase } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 function Portofolio() {
+  const [filterAktif, setFilterAktif] = useState("Semua");
+  const kategori = useMemo(
+    () => ["Semua", ...new Set(proyek.flatMap((item) => item.techStack))],
+    [],
+  );
+  const proyekTampil = proyek.filter(
+    (item) => filterAktif === "Semua" || item.techStack.includes(filterAktif),
+  );
+
   return (
     <section className="editorial-section projects" id="projects">
       <p className="section-index">03 / PROJECT</p>
@@ -14,12 +24,28 @@ function Portofolio() {
         </p>
       </div>
 
+      <div className="project-filters" role="group" aria-label="Filter proyek berdasarkan teknologi">
+        {kategori.map((item) => (
+          <button
+            className="project-filter"
+            type="button"
+            key={item}
+            aria-pressed={filterAktif === item}
+            onClick={() => setFilterAktif(item)}
+          >
+            {item}
+          </button>
+        ))}
+      </div>
+
       <div className="project-list">
-        {proyek.map((item, index) => (
+        {proyekTampil.map((item) => {
+          const nomorAsli = proyek.indexOf(item) + 1;
+          return (
           <details className="project-row" key={item.nama}>
             <summary>
               <span className="project-number">
-                {String(index + 1).padStart(2, "0")}
+                {String(nomorAsli).padStart(2, "0")}
               </span>
               <span className="project-summary">
                 <strong>{item.nama}</strong>
@@ -55,8 +81,26 @@ function Portofolio() {
                 </span>
               ))}
             </p>
+
+            <div className="project-links" aria-label={`Link ${item.nama}`}>
+              {[...item.linkDemo.map((url) => ({ label: "Demo", url })),
+                ...item.linkGithub.map((url) => ({ label: "GitHub", url }))]
+                .filter(({ url }) => /^https?:\/\//i.test(url))
+                .map(({ label, url }) => (
+                  <a
+                    className="project-link"
+                    href={url}
+                    key={`${label}-${url}`}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {label} <span aria-hidden="true">↗</span>
+                  </a>
+                ))}
+            </div>
           </details>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

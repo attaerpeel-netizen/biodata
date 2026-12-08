@@ -5,7 +5,12 @@ function Biodata() {
     <>
       <section className="profile-hero" id="profile">
         <div className="hero-image">
-          <img src={biodata.fotoProfil} alt={`Foto ${biodata.nama}`} />
+          <img
+            src={biodata.fotoProfil}
+            alt={`Foto ${biodata.nama}`}
+            loading="eager"
+            fetchPriority="high"
+          />
         </div>
 
         <div className="hero-content">

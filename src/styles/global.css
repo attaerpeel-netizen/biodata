@@ -140,7 +140,7 @@ html {
 .profile-hero {
   position: relative;
   display: flex;
-  min-height: 760px;
+  min-height: min(700px, calc(100svh - 76px));
   padding: 38px 0 42px;
   overflow: hidden;
   border-bottom: 1px solid var(--border);
@@ -199,7 +199,7 @@ html {
 
 .dot-name {
   margin: 8px 0 0;
-  font: 400 160px/0.82 var(--font-display);
+  font: 400 clamp(76px, 12vw, 144px)/0.86 var(--font-display);
   text-transform: uppercase;
 }
 
@@ -292,6 +292,18 @@ html {
   scroll-margin-top: 28px;
 }
 
+.skill-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 90px 0;
+  border-bottom: 1px solid var(--border);
+  scroll-margin-top: 28px;
+}
+
+.skill-section .editorial-title {
+  margin-bottom: 28px;
+}
+
 .section-index {
   margin-bottom: 30px;
 }
@@ -324,6 +336,35 @@ html {
 .project-list {
   margin: 0;
   border-top: 1px solid var(--border);
+}
+
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 22px;
+}
+
+.project-filter {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  transition: border-color 180ms ease, color 180ms ease;
+}
+
+.project-filter:hover,
+.project-filter[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.project-filter:focus-visible {
+  outline: 2px solid var(--accent-secondary);
+  outline-offset: 3px;
 }
 
 .project-row {
@@ -414,6 +455,36 @@ html {
   display: inline-flex;
   gap: 5px;
   align-items: center;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0 0 28px 72px;
+}
+
+.project-link {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 9px 13px;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 12px;
+  text-decoration: none;
+  transition: border-color 180ms ease, color 180ms ease;
+}
+
+.project-link:hover,
+.project-link:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.project-link:focus-visible {
+  outline: 2px solid var(--accent-secondary);
+  outline-offset: 3px;
 }
 
 .hobby-section > .editorial-title {
@@ -529,10 +600,7 @@ html {
     gap: 16px;
   }
   .profile-hero {
-    min-height: 690px;
-  }
-  .dot-name {
-    font-size: 128px;
+    min-height: 650px;
   }
   .hero-bottom {
     grid-template-columns: 1fr 1fr;
@@ -585,7 +653,7 @@ html {
     font-size: 11px;
   }
   .profile-hero {
-    min-height: 710px;
+    min-height: min(680px, calc(100svh - 66px));
     padding: 30px 0 58px;
   }
   .hero-image {
@@ -615,7 +683,7 @@ html {
   }
   .dot-name {
     margin-top: 48px;
-    font-size: 76px;
+    font-size: clamp(58px, 15vw, 76px);
   }
   .dot-name span {
     background-size: 6px 6px;
@@ -650,6 +718,9 @@ html {
     gap: 18px;
   }
   .editorial-section {
+    padding: 58px 0;
+  }
+  .skill-section {
     padding: 58px 0;
   }
   .section-index {
@@ -688,6 +759,9 @@ html {
     padding: 0 0 10px 42px;
   }
   .project-tech-stack {
+    padding: 0 0 22px 42px;
+  }
+  .project-links {
     padding: 0 0 22px 42px;
   }
   .project-gallery img {
