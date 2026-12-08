@@ -59,11 +59,13 @@ function Portofolio() {
             <div className="project-gallery">
               {item.gambar.map((gambar, indeks) => (
                 <img
-                  src={gambar}
+                  src={gambar.src}
                   alt={`Tampilan ${item.nama} ${indeks + 1}`}
-                  key={gambar}
+                  key={gambar.src}
                   loading="lazy"
                   decoding="async"
+                  width={gambar.width}
+                  height={gambar.height}
                 />
               ))}
             </div>
