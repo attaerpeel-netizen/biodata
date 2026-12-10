@@ -1,6 +1,7 @@
-import { daftarSkill } from "../data/skill";
+import { useContent } from "../content/useContent";
 
 function Skill() {
+  const { daftarSkill } = useContent();
   return (
     <section className="skill-section" id="skill" aria-labelledby="skill-title">
       <p className="section-index">02 / KEMAMPUAN</p>

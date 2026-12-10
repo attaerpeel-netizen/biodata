@@ -94,4 +94,130 @@ Buka browser dan kunjungi alamat http://localhost:5173 untuk melihat tampilan we
 ]
 ### link demo
 https://biodata-atta.netlify.app
+
+---
+
+# Backend CMS (Admin Panel)
+
+Situs publik tetap memakai React + Vite dan tampilan yang sama. Konten kini dibaca dari API
+backend, dan seluruh konten dapat dikelola dari dashboard admin di `/admin`.
+
+## Teknologi
+
+- **Frontend**: React 19, TypeScript, Vite, React Router, TanStack Query.
+- **Backend**: Express 5, TypeScript, Prisma ORM, Zod, cookie session.
+- **Database**: SQLite untuk pengembangan lokal (skema kompatibel dengan PostgreSQL).
+- **Upload**: disk lokal dengan abstraksi `saveUploadedImage` / `removeUploadedFile`.
+  Validasi tipe (WebP/JPEG/PNG/GIF/AVIF) dan ukuran maksimum 5 MB.
+
+## Struktur Singkat
+
+```text
+server/
+  prisma/
+    schema.prisma      # model database
+    migrations/        # migrasi SQL
+    seed.ts            # seed konten awal dari src/data
+  src/
+    app.ts             # wiring Express (CORS, helmet, static uploads)
+    routes/public.ts   # GET /api/public/site untuk situs publik
+    routes/auth.ts     # login/logout/me/password
+    routes/admin/*     # CRUD admin per resource
+  test/                # tes integrasi API (Vitest + Supertest)
+src/
+  content/             # provider konten publik + fallback statis
+  lib/api/             # API client & endpoint admin
+  admin/               # dashboard admin (layout, halaman, CSS terpisah)
+e2e/                   # tes end-to-end Playwright
+```
+
+## Menjalankan Lokal
+
+Prasyarat: Node.js >= 20 (disarankan npm 11) dan Git.
+
+```bash
+# 1. Dependensi frontend & backend
+npm install
+npm run server:install
+
+# 2. Siapkan database + seed konten awal
+#    Salin server/.env.example menjadi server/.env lebih dulu.
+npm run server:setup
+
+# 3. Jalankan backend (terminal 1)
+npm run server:dev        # http://localhost:4000
+
+# 4. Jalankan frontend (terminal 2)
+npm run dev               # http://localhost:5173
+```
+
+Vite mem-proxy `/api` dan `/uploads` ke `http://localhost:4000`, sehingga frontend tidak
+memerlukan konfigurasi tambahan saat pengembangan.
+
+Akun admin diatur lewat `server/.env` (`ADMIN_USERNAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`):
+
+- Username: `attabiodata`
+- Email: `admin@biodata.local` (bisa dipakai untuk login juga)
+- Password: `atta12345`
+
+Login menerima **username atau email**. Untuk mengganti kredensial tanpa menghapus konten,
+ubah `server/.env` lalu jalankan `npm --prefix server run db:admin` (semua sesi lama dihapus).
+
+> Ganti password default sebelum deploy. Password juga dapat diubah di `/admin/settings`.
+
+## Halaman Admin
+
+| Rute | Fungsi |
+| --- | --- |
+| `/admin/login` | Login admin |
+| `/admin/dashboard` | Ringkasan statistik & pesan terbaru |
+| `/admin/projects` | CRUD proyek, galeri gambar, urutan, terbit/draft |
+| `/admin/profile` | Biodata hero, Tentang Saya, kontak & sosial |
+| `/admin/skills` | CRUD skill bernomor |
+| `/admin/hobbies` | CRUD hobi dan galeri gambar |
+| `/admin/experience` | CRUD pengalaman |
+| `/admin/education` | CRUD pendidikan |
+| `/admin/certificates` | CRUD sertifikat + gambar |
+| `/admin/messages` | Kotak masuk pesan kontak |
+| `/admin/media` | Media library (unggah, alt, hapus, salin URL) |
+| `/admin/settings` | Judul situs, meta, warna tema, ganti password |
+
+Konten publik hanya berubah setelah disimpan dan (untuk proyek/skill/hobi) berstatus terbit.
+Bila API gagal diakses, situs publik tetap menampilkan konten statis terakhir agar tidak kosong.
+
+## Perintah Penting
+
+```bash
+npm run lint          # ESLint frontend + server
+npm run build         # Type check + build frontend
+npm run server:build  # Build backend ke server/dist
+npm run server:test   # Tes integrasi API (Vitest + Supertest)
+npm run test:e2e      # Tes E2E Playwright (butuh Chromium terpasang)
+```
+
+Tes backend berjalan pada database SQLite terpisah (`server/prisma/test.db`) yang dibuat dan
+dihapus otomatis, sehingga tidak menyentuh database pengembangan.
+
+Untuk memasang browser Playwright pertama kali: `npx playwright install chromium`.
+
+## Keamanan
+
+- Password di-hash dengan `scrypt` (Node bawaan) dan disimpan di tabel admin.
+- Sesi berupa cookie `httpOnly` + `SameSite=Lax`; hanya hash token yang disimpan di database.
+- Semua request tulis ke `/api` wajib menyertakan header `X-Requested-With: XMLHttpRequest`
+  dan origin yang diizinkan (`APP_ORIGIN`).
+- Rate limit untuk login dan pengiriman pesan.
+- Validasi input memakai Zod di server; error dikembalikan per field.
+- Media yang masih dipakai konten tidak dapat dihapus.
+- Kredensial database/rahasia hanya berada di `server/.env`, tidak pernah di `VITE_*`.
+
+## Deploy
+
+Frontend: build `npm run build` (Netlify config tersedia di `netlify.toml`). Set variabel
+`VITE_API_URL` ke URL backend produksi, dan `APP_ORIGIN` di backend ke domain frontend.
+
+Backend: jalankan `npm run server:build` lalu `npm --prefix server start`. Set
+`NODE_ENV=production`, `DATABASE_URL`, `APP_ORIGIN`, dan kredensial admin. Untuk PostgreSQL,
+ganti provider di `server/prisma/schema.prisma` menjadi `postgresql` dan jalankan migrasi baru.
+
    
