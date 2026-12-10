@@ -1,0 +1,204 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  username     String?   @unique
+  passwordHash String
+  name         String
+  role         String    @default("ADMIN")
+  isActive     Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  sessions     Session[]
+  media        Media[]
+}
+
+model Session {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  adminId   String
+  admin     AdminUser @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  ip        String?
+  userAgent String?
+  createdAt DateTime  @default(now())
+
+  @@index([adminId])
+  @@index([expiresAt])
+}
+
+model Media {
+  id             String         @id @default(cuid())
+  filename       String         @unique
+  originalName   String
+  mimeType       String
+  size           Int
+  width          Int?
+  height         Int?
+  url            String
+  alt            String         @default("")
+  uploadedById   String?
+  uploadedBy     AdminUser?     @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+  createdAt      DateTime       @default(now())
+  profilePhoto   Profile[]      @relation("ProfilePhoto")
+  projectImages  ProjectImage[]
+  hobbyImages    HobbyImage[]
+  certificates   Certificate[]
+}
+
+model Profile {
+  id               String   @id @default("singleton")
+  nama             String
+  namaDepan        String
+  namaBelakang     String
+  sekolah          String
+  alamat           String
+  tempatLahir      String
+  tanggalLahir     String
+  email            String
+  githubUsername   String
+  githubUrl        String
+  instagramUsername String
+  instagramUrl     String
+  labelProfil      String
+  peranUtama       String
+  peranSorot       String
+  peranAkhir       String
+  deskripsi        String
+  motto            String
+  about            String   @default("")
+  fotoMediaId      String?
+  foto             Media?   @relation("ProfilePhoto", fields: [fotoMediaId], references: [id], onDelete: SetNull)
+  updatedAt        DateTime @updatedAt
+}
+
+model Project {
+  id          String         @id @default(cuid())
+  slug        String         @unique
+  nama        String
+  deskripsi   String         @default("")
+  techStack   String         @default("[]")
+  demoUrl     String?
+  githubUrl   String?
+  published   Boolean        @default(false)
+  sortOrder   Int            @default(0)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  images      ProjectImage[]
+
+  @@index([published, sortOrder])
+}
+
+model ProjectImage {
+  id        String  @id @default(cuid())
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  mediaId   String
+  media     Media   @relation(fields: [mediaId], references: [id], onDelete: Restrict)
+  alt       String  @default("")
+  width     Int?
+  height    Int?
+  sortOrder Int     @default(0)
+
+  @@unique([projectId, mediaId])
+  @@index([projectId])
+}
+
+model Skill {
+  id        String   @id @default(cuid())
+  nama      String
+  sortOrder Int      @default(0)
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Experience {
+  id         String   @id @default(cuid())
+  posisi     String
+  organisasi String
+  lokasi     String   @default("")
+  mulai      String
+  selesai    String?
+  deskripsi  String   @default("")
+  sortOrder  Int      @default(0)
+  published  Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Education {
+  id        String   @id @default(cuid())
+  institusi String
+  jurusan   String   @default("")
+  mulai     String
+  selesai   String?
+  deskripsi String   @default("")
+  sortOrder Int      @default(0)
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Certificate {
+  id            String   @id @default(cuid())
+  nama          String
+  penerbit      String   @default("")
+  tanggal       String?
+  credentialUrl String?
+  mediaId       String?
+  media         Media?   @relation(fields: [mediaId], references: [id], onDelete: SetNull)
+  sortOrder     Int      @default(0)
+  published     Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  nama      String
+  email     String
+  subjek    String   @default("")
+  pesan     String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([isRead, createdAt])
+}
+
+model Setting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+model Hobby {
+  id        String       @id @default(cuid())
+  nama      String
+  sortOrder Int          @default(0)
+  published Boolean      @default(true)
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  images    HobbyImage[]
+}
+
+model HobbyImage {
+  id        String  @id @default(cuid())
+  hobbyId   String
+  hobby     Hobby   @relation(fields: [hobbyId], references: [id], onDelete: Cascade)
+  mediaId   String
+  media     Media   @relation(fields: [mediaId], references: [id], onDelete: Restrict)
+  sortOrder Int     @default(0)
+
+  @@unique([hobbyId, mediaId])
+  @@index([hobbyId])
+}
