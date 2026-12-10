@@ -1,0 +1,29 @@
+# Dependensi & artefak build tidak perlu diunggah ke Vercel.
+server/node_modules
+server/dist
+server/uploads
+server/test-uploads
+server/prisma/dev.db
+server/prisma/dev.db-journal
+server/prisma/dev.db-wal
+server/prisma/dev.db-shm
+server/prisma/test.db
+server/prisma/test.db-journal
+server/prisma/test.db-wal
+server/prisma/test.db-shm
+
+# Rahasia lokal
+.env
+.env.*
+server/.env
+server/.env.*
+
+# Pengujian
+server/test
+server/vitest.config.mts
+e2e
+test-results
+playwright-report
+playwright.config.ts
+netlify.toml
+scripts

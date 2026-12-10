@@ -2,7 +2,7 @@ import fotoKonser1 from "../assets/images/konser1.webp";
 import fotoKonser2 from "../assets/images/konser2.webp";
 import fotoMainGame from "../assets/images/maingame.webp";
 
-interface Hobi {
+export interface Hobi {
   nama: string;
   gambar: { src: string; width: number; height: number }[];
 }
