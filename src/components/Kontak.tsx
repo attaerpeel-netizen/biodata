@@ -1,7 +1,6 @@
-import { useContent } from "../content/useContent";
+import { kontak } from "../data/kontak";
 
 function Kontak() {
-  const { kontak } = useContent();
   return (
     <section
       className="contact-section"
