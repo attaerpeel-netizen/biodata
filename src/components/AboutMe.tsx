@@ -1,7 +1,6 @@
-import { useContent } from "../content/useContent";
+import { aboutMe } from "../data/aboutme";
 
 function AboutMe() {
-  const { aboutMe } = useContent();
   return (
     <section className="editorial-section about-section" id="about">
       <p className="section-index">01 / TENTANG SAYA</p>

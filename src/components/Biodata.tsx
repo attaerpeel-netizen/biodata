@@ -1,7 +1,6 @@
-import { useContent } from "../content/useContent";
+import { biodata } from "../data/biodata";
 
 function Biodata() {
-  const { biodata } = useContent();
   return (
     <>
       <section className="profile-hero" id="profile">

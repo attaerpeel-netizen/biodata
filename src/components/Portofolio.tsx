@@ -1,15 +1,14 @@
 import { useMemo, useState } from "react";
-import { useContent } from "../content/useContent";
+import { proyek } from "../data/proyek";
 import { faLaravel } from "@fortawesome/free-brands-svg-icons";
 import { faDatabase } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 function Portofolio() {
-  const { proyek } = useContent();
   const [filterAktif, setFilterAktif] = useState("Semua");
   const kategori = useMemo(
     () => ["Semua", ...new Set(proyek.flatMap((item) => item.techStack))],
-    [proyek],
+    [],
   );
   const proyekTampil = proyek.filter(
     (item) => filterAktif === "Semua" || item.techStack.includes(filterAktif),
@@ -40,9 +39,6 @@ function Portofolio() {
       </div>
 
       <div className="project-list">
-        {proyekTampil.length === 0 && (
-          <p className="editorial-copy">Belum ada proyek untuk ditampilkan.</p>
-        )}
         {proyekTampil.map((item) => {
           const nomorAsli = proyek.indexOf(item) + 1;
           return (
