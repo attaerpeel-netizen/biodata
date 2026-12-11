@@ -1,13 +1,23 @@
-export interface DataSkill {
-  nama: string;
+export interface KelompokSkill {
+  kategori: string;
+  teknologi: string[];
 }
 
-export const daftarSkill: DataSkill[] = [
-  { nama: "JavaScript" },
-  { nama: "HTML" },
-  { nama: "CSS" },
-  { nama: "Python" },
-  { nama: "Laravel" },
-  { nama: "PHP" },
-  { nama: "Database" },
+export const kelompokSkill: KelompokSkill[] = [
+  {
+    kategori: "Front-end",
+    teknologi: ["HTML", "CSS", "JavaScript", "React", "TypeScript"],
+  },
+  {
+    kategori: "Back-end",
+    teknologi: ["PHP", "Laravel"],
+  },
+  {
+    kategori: "Database",
+    teknologi: ["MySQL"],
+  },
+  {
+    kategori: "Tambahan",
+    teknologi: ["Python"],
+  },
 ];

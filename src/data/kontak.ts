@@ -20,10 +20,4 @@ export const kontak: DataKontak[] = [
     url: biodata.githubUrl,
     eksternal: true,
   },
-  {
-    label: "Instagram",
-    teks: biodata.instagramUsername,
-    url: biodata.instagramUrl,
-    eksternal: true,
-  },
 ];

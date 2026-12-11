@@ -1,5 +1,5 @@
 import { biodata } from "./biodata";
 
 export const aboutMe = {
-  deskripsi: `Saya ${biodata.nama}, seorang pelajar di ${biodata.sekolah} yang mengambil jurusan Rekayasa Perangkat Lunak (RPL). Saya tertarik pada pemrograman dan dunia teknologi informasi.`,
+  deskripsi: `Saya ${biodata.nama}, pengembang web junior dari ${biodata.lokasi}. Saya mengerjakan proyek aplikasi web dengan Laravel dan MySQL, serta membangun situs portofolio ini menggunakan React, TypeScript, dan CSS. Saya tertarik mengembangkan antarmuka yang jelas dan alur kerja yang praktis untuk kebutuhan pengguna.`,
 };
