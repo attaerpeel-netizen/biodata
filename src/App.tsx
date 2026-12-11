@@ -6,6 +6,7 @@ import Skill from "./components/Skill";
 import Portofolio from "./components/Portofolio";
 import Sertifikat from "./components/Sertifikat";
 import Kontak from "./components/Kontak";
+import PanduanSuara from "./components/PanduanSuara";
 import { biodata } from "./data/biodata";
 
 function App() {
@@ -74,6 +75,8 @@ function App() {
           <Komponen key={index} />
         ))}
       </main>
+
+      <PanduanSuara />
     </div>
   );
 }
