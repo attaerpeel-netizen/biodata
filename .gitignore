@@ -22,21 +22,3 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-
-# Local backend data
-.env
-server/node_modules
-server/dist
-server/prisma/*.db
-server/prisma/*.db-journal
-server/prisma/*.db-wal
-server/prisma/*.db-shm
-server/uploads/*
-!server/uploads/.gitkeep
-server/test-uploads
-
-# Playwright
-test-results
-playwright-report
-.vercel
-.env*

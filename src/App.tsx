@@ -6,11 +6,9 @@ import Skill from "./components/Skill";
 import Portofolio from "./components/Portofolio";
 import Hobi from "./components/Hobi";
 import Kontak from "./components/Kontak";
-import { ContentProvider } from "./content/ContentContext";
-import { useContent } from "./content/useContent";
+import { biodata } from "./data/biodata";
 
-function PublicSite() {
-  const { biodata } = useContent();
+function App() {
   //ini menyimpan nilai awal tema dari local perangkat jika tidak ada maka defaultnya adalah dark
   const [theme, setTheme] = useState(
     localStorage.getItem("portfolio-theme") === "light" ? "light" : "dark",
@@ -75,14 +73,6 @@ function PublicSite() {
         ))}
       </main>
     </div>
-  );
-}
-
-function App() {
-  return (
-    <ContentProvider>
-      <PublicSite />
-    </ContentProvider>
   );
 }
 
