@@ -4,7 +4,7 @@ import Biodata from "./components/Biodata";
 import AboutMe from "./components/AboutMe";
 import Skill from "./components/Skill";
 import Portofolio from "./components/Portofolio";
-import Hobi from "./components/Hobi";
+import Sertifikat from "./components/Sertifikat";
 import Kontak from "./components/Kontak";
 import { biodata } from "./data/biodata";
 
@@ -24,13 +24,13 @@ function App() {
   const navLinks = [
     { label: "Profil", href: "#profile" },
     { label: "Tentang Saya", href: "#about" },
-    { label: "Keahlian", href: "#skill" },
+    { label: "Teknologi", href: "#skill" },
     { label: "Portofolio", href: "#projects" },
-    { label: "Hobi", href: "#hobi" },
+    { label: "Sertifikat", href: "#sertifikat" },
     { label: "Kontak", href: "#kontak" },
   ];
 
-  const halaman = [Biodata, AboutMe, Skill, Portofolio, Hobi, Kontak];
+  const halaman = [Biodata, AboutMe, Skill, Portofolio, Sertifikat, Kontak];
   return (
     <div className="page" data-theme={theme}>
       <header className="site-header">
@@ -41,6 +41,8 @@ function App() {
         <button
           className="menu-toggle"
           type="button"
+          aria-expanded={menuOpen}
+          aria-controls="site-navigation"
           onClick={() => setMenuOpen(!menuOpen)}
         >
           {menuOpen ? "Tutup" : "Menu"}

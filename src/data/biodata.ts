@@ -1,25 +1,19 @@
-import fotoProfil from "../assets/images/foto-profil-optimized.webp";
+const fotoProfil = "/foto-profil.webp";
 
 export interface DataBiodata {
   fotoProfil: string;
   nama: string;
   namaDepan: string;
   namaBelakang: string;
-  sekolah: string;
-  alamat: string;
-  tempatLahir: string;
-  tanggalLahir: string;
+  lokasi: string;
   email: string;
   githubUsername: string;
   githubUrl: string;
-  instagramUsername: string;
-  instagramUrl: string;
   labelProfil: string;
   peranUtama: string;
   peranSorot: string;
   peranAkhir: string;
   deskripsi: string;
-  motto: string;
 }
 
 export const biodata: DataBiodata = {
@@ -27,21 +21,14 @@ export const biodata: DataBiodata = {
   nama: "Atta Alfarizi",
   namaDepan: "ATTA",
   namaBelakang: "ALFARIZI",
-  sekolah: "SMK PGRI Wlingi",
-  alamat: "Tulungrejo, Gandusari, Blitar",
-  tempatLahir: "Blitar",
-  tanggalLahir: "09 April 2010",
+  lokasi: "Blitar, Indonesia",
   email: "attaerpeel@gmail.com",
   githubUsername: "attaerpeel-netizen",
   githubUrl: "https://github.com/attaerpeel-netizen",
-  instagramUsername: "@attaaa_024",
-  instagramUrl: "https://www.instagram.com/attaaa_024/",
-  labelProfil: "PORTOFOLIO PRIBADI",
-  peranUtama: "PELAJAR RPL YANG",
-  peranSorot: "TERTARIK",
-  peranAkhir: "PADA PEMROGRAMAN",
+  labelProfil: "PORTOFOLIO PENGEMBANGAN WEB",
+  peranUtama: "JUNIOR",
+  peranSorot: "WEB",
+  peranAkhir: "DEVELOPER",
   deskripsi:
-    "Ini adalah biodata dan portofolio saya yang dibuat berdasarkan pengalaman proyek saya.",
-  motto:
-    "Hiduplah seolah ini hari terakhirmu, syukuri hidupmu, dan terus berjuang.",
+    "Membangun aplikasi web untuk kebutuhan pencatatan, operasional, dan informasi. Proyek pilihan menggunakan Laravel dan MySQL; situs portofolio ini dibuat dengan React dan TypeScript.",
 };

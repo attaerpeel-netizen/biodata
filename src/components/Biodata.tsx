@@ -28,30 +28,28 @@ function Biodata() {
               {biodata.peranAkhir}
             </h2>
             <p>{biodata.deskripsi}</p>
-            <p className="hero-location">{biodata.alamat}</p>
+            <p className="hero-location">{biodata.lokasi}</p>
           </div>
         </div>
 
         <a className="scroll-cue" href="#about">
-          Scroll <span aria-hidden="true">↓</span>
+          Lihat profil
         </a>
       </section>
 
-      <section className="profile-facts" aria-label="Informasi profil">
+      <section className="profile-facts" aria-label="Ringkasan profesional">
         <dl>
           <div>
-            <dt>Sekolah</dt>
-            <dd>{biodata.sekolah}</dd>
+            <dt>Fokus</dt>
+            <dd>Pengembangan aplikasi web</dd>
           </div>
           <div>
-            <dt>Tempat, tanggal lahir</dt>
-            <dd>
-              {biodata.tempatLahir}, {biodata.tanggalLahir}
-            </dd>
+            <dt>Back-end</dt>
+            <dd>PHP / Laravel / MySQL</dd>
           </div>
           <div>
-            <dt>Motto</dt>
-            <dd>{biodata.motto}</dd>
+            <dt>Front-end</dt>
+            <dd>React / TypeScript / CSS</dd>
           </div>
         </dl>
       </section>
